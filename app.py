@@ -90,6 +90,8 @@ def init_db():
             )
         """)
 
+init_db()
+
 def get_student():
     with get_db() as connection:
         return connection.execute(
