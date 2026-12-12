@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · CareerCompass{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div><div class="eyebrow">YOUR PERSONAL CAREER SPACE</div><h1>Welcome back, {{ student.name }} <span class="wave">✦</span></h1><p>Small steps today. A stronger career tomorrow.</p></div>
+  <div class="goal-chip"><span class="goal-dot"></span><div><small>YOUR TARGET ROLE</small><strong>{{ student.target_role }}</strong></div></div>
+</section>
+<section class="stats-grid">
+  <article class="stat-card accent-card"><span class="stat-icon">◎</span><small>ROADMAP PROGRESS</small><strong>{{ percent }}<em>%</em></strong><div class="progress-track"><span style="width:{{ percent }}%"></span></div><p>{{ completed }} of {{ total }} milestones completed</p></article>
+  <article class="stat-card"><span class="stat-icon purple">⌁</span><small>CAREER DIRECTION</small><strong class="stat-word">Focused</strong><p>Your selected goal keeps your learning on track.</p></article>
+  <article class="stat-card"><span class="stat-icon orange">✧</span><small>YOUR NEXT MOVE</small><strong class="stat-word">Keep going</strong><p>Complete one milestone at a time.</p></article>
+</section>
+<section class="content-grid">
+  <article class="panel roadmap-panel">
+    <div class="section-heading"><div><div class="eyebrow">YOUR ACTION PLAN</div><h2>Learning roadmap</h2></div><span class="count-pill">{{ completed }}/{{ total }}</span></div>
+    <div class="roadmap-list">
+      {% for task in tasks %}
+      <div class="roadmap-item {% if task.completed %}done{% endif %}">
+        <form method="post" action="{{ url_for('update_progress', task_id=task.id) }}">
+          <button class="check-button" type="submit" aria-label="Toggle milestone">{% if task.completed %}✓{% else %}{{ loop.index }}{% endif %}</button>
+        </form>
+        <div class="roadmap-copy"><strong>{{ task.item }}</strong><small>{% if task.completed %}Completed{% else %}Milestone {{ loop.index }} · In progress{% endif %}</small></div>
+        <span class="task-status">{% if task.completed %}Done{% else %}To do{% endif %}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+  <aside class="side-stack">
+    <article class="panel quick-panel"><div class="eyebrow">QUICK TOOLS</div><h2>Move forward</h2><a class="tool-link" href="{{ url_for('career_match') }}"><span>◈</span><div><strong>Career Match</strong><small>Compare your skills to roles</small></div><b>→</b></a><a class="tool-link" href="{{ url_for('resume_review') }}"><span>▤</span><div><strong>Resume Review</strong><small>Get a quick checklist</small></div><b>→</b></a><a class="tool-link" href="{{ url_for('assistant') }}"><span>✦</span><div><strong>Career Assistant</strong><small>Get practical next steps</small></div><b>→</b></a></article>
+    <article class="quote-card"><span>“</span><p>You don't need to see the whole staircase. Just take the next step.</p><small>YOUR CAREER, YOUR PACE</small></article>
+  </aside>
+</section>
+{% endblock %}

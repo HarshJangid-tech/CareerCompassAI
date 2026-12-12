@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Career Assistant · CareerCompass{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">A LITTLE GUIDANCE, WHEN YOU NEED IT</div><h1>Talk through your <span>next step.</span></h1><p>Ask about skills, roadmaps, resumes, interviews or internships.</p></section>
+<section class="assistant-layout"><aside class="assistant-intro"><div class="assistant-orb">✦</div><h2>CareerCompass Guide</h2><p>Practical prompts to help you plan your next learning step.</p><div class="prompt-chip">How should I start my roadmap?</div><div class="prompt-chip">How can I improve my resume?</div><div class="prompt-chip">How do I prepare for interviews?</div></aside>
+<article class="panel chat-panel"><div class="chat-header"><span class="online-dot"></span><div><strong>Career Assistant</strong><small>Starter guidance mode</small></div></div><div class="chat-message bot">Hi{% if student %}, {{ student.name }}{% endif %}! What would you like help planning today?</div>
+<form method="post"><label class="sr-only" for="question">Your question</label><textarea id="question" name="question" rows="3" placeholder="Type your career question..." required>{{ question }}</textarea><button class="button primary" type="submit">Send question →</button></form>
+{% if answer %}<div class="chat-message user">{{ question }}</div><div class="chat-message bot">{{ answer }}</div>{% endif %}
+<p class="fineprint">This demo uses predefined responses, not a connected generative AI model.</p></article></section>
+{% endblock %}

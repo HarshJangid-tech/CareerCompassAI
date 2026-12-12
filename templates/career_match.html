@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Career Match · CareerCompass{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">FIND YOUR DIRECTION</div><h1>Discover your <span>career match.</span></h1><p>Enter skills separated by commas. We'll compare them with starter skill profiles for different roles.</p></section>
+<section class="panel form-panel">
+  <form method="post"><label>Your current skills<textarea name="skills" rows="3" placeholder="Python, SQL, Problem Solving, Git" required>{{ entered }}</textarea></label><button class="button primary" type="submit">Calculate my matches →</button></form>
+</section>
+{% if results %}
+<section class="results-section"><div class="section-heading"><div><div class="eyebrow">YOUR RESULTS</div><h2>Skill overlap by career</h2></div><span class="muted">Indicative match, not a hiring prediction</span></div>
+{% for result in results %}
+<article class="match-card"><div class="match-top"><div><h3>{{ result.role }}</h3><small>{{ result.matched|length }} of {{ result.matched|length + result.missing|length }} listed skills matched</small></div><strong>{{ result.score }}%</strong></div><div class="progress-track"><span style="width:{{ result.score }}%"></span></div><div class="skill-tags">{% for skill in result.matched %}<span class="tag good">✓ {{ skill }}</span>{% endfor %}{% for skill in result.missing %}<span class="tag">{{ skill }}</span>{% endfor %}</div></article>
+{% endfor %}</section>
+{% endif %}
+{% endblock %}

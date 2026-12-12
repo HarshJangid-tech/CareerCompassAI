@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CareerCompass AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">✦</span> CareerCompass <span class="brand-ai">AI</span></a>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('career_match') }}">Career Match</a>
+    <a href="{{ url_for('resume_review') }}">Resume Review</a>
+    <a href="{{ url_for('assistant') }}">Assistant</a>
+  </nav>
+  <a class="nav-cta" href="{{ url_for('setup') }}">Profile ↗</a>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer><span>✦ CareerCompass AI</span><span>Plan with purpose. Grow with direction.</span></footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

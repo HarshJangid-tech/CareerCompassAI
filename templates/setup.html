@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Create profile · CareerCompass{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <div class="eyebrow">YOUR JOURNEY STARTS HERE</div>
+  <h1>Build a career path<br><span>that feels like yours.</span></h1>
+  <p>Tell us a little about your goals. CareerCompass will create a learning roadmap you can track.</p>
+</section>
+<section class="panel form-panel">
+  <div class="section-heading"><div><div class="eyebrow">STUDENT PROFILE</div><h2>Set up your workspace</h2></div><span class="step">01 / 01</span></div>
+  <form method="post" class="form-grid">
+    <label>Full name<input name="name" placeholder="e.g. Alex Morgan" required></label>
+    <label>Email <span class="muted">(optional)</span><input type="email" name="email" placeholder="you@example.com"></label>
+    <label class="full">Education<input name="education" placeholder="e.g. BCA – AI & ML"></label>
+    <label class="full">Target career
+      <select name="target_role" required>
+        <option value="">Choose your direction</option>
+        {% for role in careers %}<option value="{{ role }}">{{ role }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="full">Skills you already know <span class="muted">(comma separated)</span>
+      <input name="skills" placeholder="Python, HTML, communication">
+    </label>
+    <div class="full"><button class="button primary" type="submit">Create my career roadmap <span>→</span></button></div>
+  </form>
+  <p class="fineprint">Your demo profile is stored locally in this app's SQLite database.</p>
+</section>
+{% endblock %}

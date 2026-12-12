@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Resume Review · CareerCompass{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">MAKE YOUR STORY CLEAR</div><h1>A quick <span>resume check.</span></h1><p>Paste sample resume text to check for common sections. This is a basic checklist, not an ATS score.</p></section>
+<section class="panel form-panel"><form method="post"><label>Resume text<textarea name="resume_text" rows="9" placeholder="Paste non-sensitive sample resume text here..." required></textarea></label><button class="button primary" type="submit">Review my resume →</button></form><p class="fineprint">Privacy tip: avoid pasting phone numbers, home addresses, or other sensitive details into a demo.</p></section>
+{% if report %}
+<section class="panel report-panel"><div class="report-score"><div class="eyebrow">CHECKLIST COMPLETION</div><strong>{{ report.score }}%</strong><p>Based on five basic content checks.</p></div><div class="check-list">{% for label, passed in report.checks.items() %}<div><span class="{% if passed %}pass{% else %}miss{% endif %}">{% if passed %}✓{% else %}＋{% endif %}</span>{{ label }}</div>{% endfor %}</div>{% if report.tips %}<h3>Suggestions to consider</h3><ul>{% for tip in report.tips %}<li>{{ tip }}</li>{% endfor %}</ul>{% else %}<p class="success-note">All five checklist areas were detected. Review the wording and accuracy before sending your resume.</p>{% endif %}</section>
+{% endif %}
+{% endblock %}
